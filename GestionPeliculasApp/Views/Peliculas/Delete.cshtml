@@ -1,0 +1,25 @@
+@model GestionPeliculasApp.Models.Pelicula
+@{
+    ViewData["Title"] = "Eliminar película";
+}
+
+<h2>Eliminar película</h2>
+
+<div class="card mb-3">
+    <div class="row g-0">
+        <div class="col-md-4">
+            <img src="@(Model.ImagenUrl ?? "/images/peliculas/default.png")" class="img-fluid img-thumbnail" alt="@Model.Titulo" />
+        </div>
+        <div class="col-md-8">
+            <div class="card-body">
+                <h5 class="card-title">@Model.Titulo</h5>
+                <p class="card-text">¿Está seguro que desea eliminar esta película?</p>
+                <form asp-action="Delete" method="post">
+                    <input type="hidden" asp-for="Id" />
+                    <button type="submit" class="btn btn-danger" onclick="return confirm('¿Confirmar eliminación?');"><i class="bi bi-trash"></i> Eliminar</button>
+                    <a class="btn btn-secondary" href="/Peliculas">Cancelar</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

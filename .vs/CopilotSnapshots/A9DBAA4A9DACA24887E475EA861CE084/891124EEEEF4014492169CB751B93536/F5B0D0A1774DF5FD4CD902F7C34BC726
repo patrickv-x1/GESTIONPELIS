@@ -1,0 +1,25 @@
+﻿using GestionPeliculasApp.Models;
+using Microsoft.EntityFrameworkCore;
+
+namespace GestionPeliculasApp.Data
+{
+    /// <summary>
+    /// DbContext principal para la aplicación.
+    /// </summary>
+    public class ApplicationDbContext : DbContext
+    {
+        public ApplicationDbContext(DbContextOptions<ApplicationDbContext> options) : base(options)
+        {
+        }
+
+        public DbSet<Pelicula> Peliculas { get; set; } = null!;
+
+        protected override void OnModelCreating(ModelBuilder modelBuilder)
+        {
+            base.OnModelCreating(modelBuilder);
+
+            // Configuraciones adicionales si se requieren.
+            modelBuilder.Entity<Pelicula>().Property(p => p.Recaudacion).HasColumnType("decimal(18,2)");
+        }
+    }
+}

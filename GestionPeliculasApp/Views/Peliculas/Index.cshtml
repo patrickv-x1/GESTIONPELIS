@@ -1,0 +1,88 @@
+@model GestionPeliculasApp.Helpers.PaginatedList<GestionPeliculasApp.Models.Pelicula>
+@{
+    ViewData["Title"] = "Listado de Películas";
+    var currentFilter = ViewData["CurrentFilter"] as string;
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Películas</h2>
+    <a class="btn btn-primary" href="/Peliculas/Create"><i class="bi bi-plus-circle"></i> Nueva película</a>
+</div>
+
+<div class="card mb-3">
+    <div class="card-body">
+        <form method="get" class="row g-2">
+            <div class="col-md-8">
+                <input type="text" name="searchString" value="@currentFilter" class="form-control" placeholder="Buscar por título..." />
+            </div>
+            <div class="col-md-4">
+                <button class="btn btn-outline-primary" type="submit"><i class="bi bi-search"></i> Buscar</button>
+                <a class="btn btn-outline-secondary" href="/Peliculas"><i class="bi bi-x-circle"></i> Limpiar</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<table class="table table-hover align-middle">
+    <thead class="table-light">
+        <tr>
+            <th></th>
+            <th>Título</th>
+            <th>Género</th>
+            <th>Dirección</th>
+            <th>Año</th>
+            <th>Recaudación</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td style="width:80px">
+                    <img src="@(item.ImagenUrl ?? "/images/peliculas/default.png")" alt="@item.Titulo" class="img-thumbnail" style="max-width:70px;" />
+                </td>
+                <td>@item.Titulo</td>
+                <td><span class="badge bg-secondary">@item.Genero</span></td>
+                <td>@item.Director</td>
+                <td>@item.Anio</td>
+                <td>@string.Format(System.Globalization.CultureInfo.GetCultureInfo("es-ES"), "{0:C}", item.Recaudacion)</td>
+                <td class="text-end">
+                    <a class="btn btn-sm btn-outline-info" href="/Peliculas/Details/@item.Id"><i class="bi bi-eye"></i></a>
+                    <a class="btn btn-sm btn-outline-warning" href="/Peliculas/Edit/@item.Id"><i class="bi bi-pencil"></i></a>
+                    <a class="btn btn-sm btn-outline-danger" href="/Peliculas/Delete/@item.Id"><i class="bi bi-trash"></i></a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<nav aria-label="Paginación">
+    <ul class="pagination justify-content-center">
+        <li class="page-item @(Model.PageIndex == 1 ? "disabled" : "")">
+            <a class="page-link" href="?searchString=@currentFilter&page=1">Primera</a>
+        </li>
+        <li class="page-item @(Model.HasPreviousPage ? "" : "disabled")">
+            <a class="page-link" href="?searchString=@currentFilter&page=@(Model.PageIndex - 1)">Anterior</a>
+        </li>
+        <li class="page-item disabled">
+            <span class="page-link">Página @Model.PageIndex de @Model.TotalPages</span>
+        </li>
+        <li class="page-item @(Model.HasNextPage ? "" : "disabled")">
+            <a class="page-link" href="?searchString=@currentFilter&page=@(Model.PageIndex + 1)">Siguiente</a>
+        </li>
+        <li class="page-item @(Model.PageIndex == Model.TotalPages ? "disabled" : "")">
+            <a class="page-link" href="?searchString=@currentFilter&page=@Model.TotalPages">Última</a>
+        </li>
+    </ul>
+</nav>
+
+@section Scripts{
+    <script>
+        $(function(){
+            $('.table-hover tr').hover(function(){
+                $(this).toggleClass('table-primary');
+            });
+        });
+    </script>
+}

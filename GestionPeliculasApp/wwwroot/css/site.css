@@ -1,0 +1,8 @@
+body { padding-bottom: 40px; }
+.table-hover tr:hover { cursor: pointer; }
+.card { box-shadow: 0 2px 6px rgba(0,0,0,0.06); }
+.img-thumbnail { transition: transform .15s ease-in-out; }
+.img-thumbnail:hover { transform: scale(1.03); }
+
+/* Make badges a bit larger */
+.badge { font-size: .9rem; }

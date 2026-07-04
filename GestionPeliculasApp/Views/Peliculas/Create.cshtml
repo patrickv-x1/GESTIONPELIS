@@ -1,0 +1,95 @@
+@model GestionPeliculasApp.Models.Pelicula
+@{
+    ViewData["Title"] = "Crear película";
+}
+
+<h2>Crear película</h2>
+
+<form asp-action="Create" enctype="multipart/form-data">
+    <div class="row">
+        <div class="col-md-8">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <div class="mb-3">
+                <label asp-for="Titulo" class="form-label"></label>
+                <input asp-for="Titulo" class="form-control" />
+                <span asp-validation-for="Titulo" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3 row">
+                <div class="col-md-4">
+                    <label asp-for="Anio" class="form-label"></label>
+                    <input asp-for="Anio" class="form-control" />
+                    <span asp-validation-for="Anio" class="text-danger"></span>
+                </div>
+                <div class="col-md-4">
+                    <label asp-for="Genero" class="form-label"></label>
+                    <input asp-for="Genero" class="form-control" />
+                    <span asp-validation-for="Genero" class="text-danger"></span>
+                </div>
+                <div class="col-md-4">
+                    <label asp-for="DuracionMinutos" class="form-label"></label>
+                    <input asp-for="DuracionMinutos" class="form-control" />
+                    <span asp-validation-for="DuracionMinutos" class="text-danger"></span>
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Director" class="form-label"></label>
+                <input asp-for="Director" class="form-control" />
+                <span asp-validation-for="Director" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Recaudacion" class="form-label"></label>
+                <input asp-for="Recaudacion" class="form-control" />
+                <span asp-validation-for="Recaudacion" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="FechaEstreno" class="form-label"></label>
+                <input asp-for="FechaEstreno" class="form-control" type="date" />
+                <span asp-validation-for="FechaEstreno" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Sinopsis" class="form-label"></label>
+                <textarea asp-for="Sinopsis" class="form-control" rows="4"></textarea>
+                <span asp-validation-for="Sinopsis" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Estado" class="form-label"></label>
+                <select asp-for="Estado" class="form-select">
+                    <option value="Activa">Activa</option>
+                    <option value="Inactiva">Inactiva</option>
+                </select>
+                <span asp-validation-for="Estado" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Imagen (opcional)</label>
+                <input type="file" name="ImagenFile" class="form-control" accept="image/*" />
+            </div>
+
+            <div class="mb-3">
+                <button type="submit" class="btn btn-primary"><i class="bi bi-save"></i> Guardar</button>
+                <a class="btn btn-secondary" href="/Peliculas">Cancelar</a>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-body text-center">
+                    <h5 class="card-title">Vista previa</h5>
+                    <img src="/images/peliculas/default.png" class="img-fluid img-thumbnail" alt="Previsualización" />
+                    <p class="mt-2 text-muted">Si no subes imagen se usará la imagen por defecto.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</form>
+
+@section Scripts{
+    <partial name="_ValidationScriptsPartial" />
+}
